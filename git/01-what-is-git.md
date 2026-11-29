@@ -1,7 +1,5 @@
 # What is Git?
 
-> **Before this page:** you can open a terminal and use `cd` and `ls`. No Git knowledge is needed.
->
 > **By the end of this page** you can explain what Git does, why teams use it, and how it differs from GitHub.
 
 ---
