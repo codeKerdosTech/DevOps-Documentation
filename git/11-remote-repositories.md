@@ -16,19 +16,29 @@ All your history is on one disk. Your teammate cannot see it, and if the laptop 
 
 ## 2. The big idea: your copy, the shared copy, and a bookmark
 
-**Follow the arrows:** `fetch` brings news in. `push` sends work out. Nothing moves between the two sides without a command.
+**Getting work** takes two steps: `fetch` downloads it, then `merge` adds it to your branch.
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
 flowchart LR
-    L["Your branch<br/>main"] -- push --> R["Remote server<br/>main"]
-    R -- fetch --> T["Your bookmark<br/>origin/main"]
-    T -- merge --> L
-    classDef start fill:#6C5CE7,stroke:#4834D4,stroke-width:2px,color:#fff
-    classDef proc fill:#00B8D9,stroke:#0087A8,stroke-width:2px,color:#fff
-    classDef ok fill:#2ECC71,stroke:#1E8449,stroke-width:2px,color:#fff
-    class L start
-    class R proc
-    class T ok
+    R["Server<br/>main"] -- "1. git fetch" --> T["origin/main<br/>on your computer"]
+    T -- "2. git merge" --> L["main<br/>your branch"]
+    classDef info fill:#D6EAF8,stroke:#2874A6,color:#000
+    classDef ok fill:#D5F5E3,stroke:#1E8449,color:#000
+    class R,T info
+    class L ok
+```
+
+**Sending work** takes one step. Nothing moves between your computer and the server without a command.
+
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
+flowchart LR
+    L["main<br/>your new commits"] -- "git push" --> R["Server<br/>main"]
+    classDef info fill:#D6EAF8,stroke:#2874A6,color:#000
+    classDef ok fill:#D5F5E3,stroke:#1E8449,color:#000
+    class L info
+    class R ok
 ```
 
 | Name | What it is |

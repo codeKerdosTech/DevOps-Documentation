@@ -10,25 +10,23 @@
 
 Two teammates change **the same line** in different ways. Git cannot guess which one is right, so it stops and asks you. That is a **merge conflict**. It is a normal part of teamwork, not an error in your repository.
 
-**Follow the arrows:** a conflict ends in one of two ways, finish it or cancel it.
+**Follow the arrows:** after a conflict, you either finish the merge or cancel it.
 
 ```mermaid
-flowchart TD
-    A["git merge"] --> B{"Same lines<br/>changed both sides?"}
-    B -- No --> C["Merged automatically"]
-    B -- Yes --> D["Conflict<br/>Git stops"]
-    D --> E["Edit, git add,<br/>git commit"]
-    D --> F["git merge --abort"]
-    classDef start fill:#6C5CE7,stroke:#4834D4,stroke-width:2px,color:#fff
-    classDef dec fill:#FFC312,stroke:#E1A100,stroke-width:2px,color:#222
-    classDef ok fill:#2ECC71,stroke:#1E8449,stroke-width:2px,color:#fff
-    classDef bad fill:#E74C3C,stroke:#A93226,stroke-width:2px,color:#fff
-    classDef proc fill:#00B8D9,stroke:#0087A8,stroke-width:2px,color:#fff
-    class A start
-    class B dec
-    class C,E ok
-    class D bad
-    class F proc
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
+flowchart LR
+    A{{"git merge:<br/>do changes clash?"}} -- "no" --> OK["Git merges<br/>for you"]
+    A -- "yes" --> C["Conflict<br/>Git stops"]
+    C -- "finish" --> F["Fix file, git add,<br/>git commit"]
+    C -- "cancel" --> X["git merge --abort"]
+    classDef ask fill:#FCF3CF,stroke:#B7950B,color:#000
+    classDef ok fill:#D5F5E3,stroke:#1E8449,color:#000
+    classDef bad fill:#FADBD8,stroke:#B03A2E,color:#000
+    classDef info fill:#D6EAF8,stroke:#2874A6,color:#000
+    class A ask
+    class OK,F ok
+    class C bad
+    class X info
 ```
 
 ---

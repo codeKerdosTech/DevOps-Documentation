@@ -17,16 +17,16 @@ A hard reset or a deleted branch seems to erase commits. Usually the commits sti
 **Follow the arrows:** if you can find the old commit in the reflog, you can give it a name again.
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
 flowchart LR
-    A["Commit seems lost"] --> B["git reflog<br/>find its ID"]
-    B --> C["git branch name ID<br/>or git reset"]
-    C --> D["Work recovered"]
-    classDef start fill:#6C5CE7,stroke:#4834D4,stroke-width:2px,color:#fff
-    classDef proc fill:#00B8D9,stroke:#0087A8,stroke-width:2px,color:#fff
-    classDef ok fill:#2ECC71,stroke:#1E8449,stroke-width:2px,color:#fff
-    class A start
-    class B,C proc
-    class D ok
+    A["A commit<br/>seems lost"] -- "git reflog" --> B["You find<br/>its ID"]
+    B -- "git branch name ID" --> C["The commit has<br/>a name again"]
+    classDef bad fill:#FADBD8,stroke:#B03A2E,color:#000
+    classDef info fill:#D6EAF8,stroke:#2874A6,color:#000
+    classDef ok fill:#D5F5E3,stroke:#1E8449,color:#000
+    class A bad
+    class B info
+    class C ok
 ```
 
 | The reflog can help with | It cannot help with |
@@ -170,26 +170,21 @@ Inspect a candidate with `git show <id>`. `--lost-found` also writes references 
 
 Eight commits ago the app used port `8080`. Today it uses `80`. Which commit did it? **Bisect** uses binary search: test the middle, throw away half, repeat.
 
-**Follow the arrows:** each answer cuts the remaining range roughly in half.
+**Follow the loop:** you repeat the test until Git can name the first bad commit.
 
 ```mermaid
-flowchart TD
-    A["Mark a bad commit<br/>and a good one"] --> B["Git checks out<br/>the middle"]
-    B --> C{"Does it work?"}
-    C -- Yes --> D["git bisect good"]
-    C -- No --> E["git bisect bad"]
-    D --> F{"One commit left?"}
-    E --> F
-    F -- No --> B
-    F -- Yes --> G["First bad commit found"]
-    classDef start fill:#6C5CE7,stroke:#4834D4,stroke-width:2px,color:#fff
-    classDef proc fill:#00B8D9,stroke:#0087A8,stroke-width:2px,color:#fff
-    classDef dec fill:#FFC312,stroke:#E1A100,stroke-width:2px,color:#222
-    classDef ok fill:#2ECC71,stroke:#1E8449,stroke-width:2px,color:#fff
-    class A start
-    class B,D,E proc
-    class C,F dec
-    class G ok
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
+flowchart LR
+    A["Mark good and<br/>bad commits"] --> B["Git picks a<br/>middle commit"]
+    B --> C{{"You test it"}}
+    C -- "mark good or bad" --> B
+    C -- "none left" --> D["First bad<br/>commit found"]
+    classDef info fill:#D6EAF8,stroke:#2874A6,color:#000
+    classDef ask fill:#FCF3CF,stroke:#B7950B,color:#000
+    classDef ok fill:#D5F5E3,stroke:#1E8449,color:#000
+    class A,B info
+    class C ask
+    class D ok
 ```
 
 ### Build a small history with a hidden bug

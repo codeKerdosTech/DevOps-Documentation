@@ -47,23 +47,21 @@ git status --short
 
 A file named **`.gitignore`** lists names that Git should not offer to add.
 
-**Follow the arrows:** the rules only matter for files Git is **not already tracking**.
+**Follow the questions:** `.gitignore` rules matter only for files that Git is **not already tracking**.
 
 ```mermaid
-flowchart TD
-    A["A file in your folder"] --> B{"Already<br/>tracked?"}
-    B -- Yes --> C["Git keeps recording it"]
-    B -- No --> D{"Matches a<br/>gitignore rule?"}
-    D -- Yes --> E["Ignored"]
-    D -- No --> F["Shown as untracked"]
-    classDef start fill:#6C5CE7,stroke:#4834D4,stroke-width:2px,color:#fff
-    classDef dec fill:#FFC312,stroke:#E1A100,stroke-width:2px,color:#222
-    classDef ok fill:#2ECC71,stroke:#1E8449,stroke-width:2px,color:#fff
-    classDef proc fill:#00B8D9,stroke:#0087A8,stroke-width:2px,color:#fff
-    class A start
-    class B,D dec
-    class E ok
-    class C,F proc
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
+flowchart LR
+    A{{"Already<br/>tracked?"}} -- "yes" --> T["Git still<br/>tracks it"]
+    A -- "no" --> B{{"Matches a rule<br/>in .gitignore?"}}
+    B -- "yes" --> I["Ignored"]
+    B -- "no" --> U["Shown as<br/>untracked"]
+    classDef ask fill:#FCF3CF,stroke:#B7950B,color:#000
+    classDef info fill:#D6EAF8,stroke:#2874A6,color:#000
+    classDef ok fill:#D5F5E3,stroke:#1E8449,color:#000
+    class A,B ask
+    class T,U info
+    class I ok
 ```
 
 Create the file.

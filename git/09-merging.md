@@ -108,19 +108,18 @@ The history has **forked**. `--no-merged` lists branches whose work is not yet i
 
 Git compares three points: the **common ancestor** and the tip of each branch. That is why it is called a **three-way merge**. It then creates a **merge commit**.
 
-**Follow the arrows:** the two lines of work come from one commit and join in the merge commit.
+**Follow the arrows:** work splits from one commit into two branches. The merge commit joins both.
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
 flowchart LR
-    A["Common ancestor"] --> B["Add README<br/>on main"]
-    A --> C["Add logging<br/>on feature"]
-    B --> M["Merge commit"]
+    A["Shared<br/>starting commit"] --> B["main<br/>adds README"]
+    A --> C["feature<br/>adds logging"]
+    B --> M["Merge commit on main<br/>has both changes"]
     C --> M
-    classDef start fill:#6C5CE7,stroke:#4834D4,stroke-width:2px,color:#fff
-    classDef proc fill:#00B8D9,stroke:#0087A8,stroke-width:2px,color:#fff
-    classDef ok fill:#2ECC71,stroke:#1E8449,stroke-width:2px,color:#fff
-    class A start
-    class B,C proc
+    classDef info fill:#D6EAF8,stroke:#2874A6,color:#000
+    classDef ok fill:#D5F5E3,stroke:#1E8449,color:#000
+    class A,B,C info
     class M ok
 ```
 

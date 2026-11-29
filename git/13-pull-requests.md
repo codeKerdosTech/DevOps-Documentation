@@ -18,24 +18,22 @@ If everyone pushes straight to `main`, a mistake reaches everyone at once. Teams
 
 A **pull request** (PR) is a GitHub feature: a request to merge one branch into another, with a place to **discuss, review and run checks**. It is not a Git command.
 
-**Follow the arrows:** the loop between review and new commits repeats until the change is ready.
+**Follow the arrows:** if changes are needed, you push more commits and the review runs again.
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
 flowchart LR
-    A["Create branch"] --> B["Commit and push"]
-    B --> C["Open pull request"]
-    C --> D{"Review and<br/>checks pass?"}
-    D -- No --> E["Push more commits"]
-    E --> D
-    D -- Yes --> F["Merge and<br/>delete branch"]
-    classDef start fill:#6C5CE7,stroke:#4834D4,stroke-width:2px,color:#fff
-    classDef proc fill:#00B8D9,stroke:#0087A8,stroke-width:2px,color:#fff
-    classDef dec fill:#FFC312,stroke:#E1A100,stroke-width:2px,color:#222
-    classDef ok fill:#2ECC71,stroke:#1E8449,stroke-width:2px,color:#fff
-    class A start
-    class B,C,E proc
-    class D dec
-    class F ok
+    A["Push your<br/>branch"] --> B["Open<br/>pull request"]
+    B --> C{{"Review and<br/>checks"}}
+    C -- "pass" --> D["Merge"]
+    C -- "fix needed" --> E["Push more<br/>commits"]
+    E --> C
+    classDef info fill:#D6EAF8,stroke:#2874A6,color:#000
+    classDef ask fill:#FCF3CF,stroke:#B7950B,color:#000
+    classDef ok fill:#D5F5E3,stroke:#1E8449,color:#000
+    class A,B,E info
+    class C ask
+    class D ok
 ```
 
 ---

@@ -18,18 +18,17 @@ A **branch** is a **name that points to a commit**. When you commit, the name mo
 
 **`HEAD`** shows which branch you are on.
 
-**Follow the arrows:** each arrow means "was followed by". The two branches grow from the same commit.
+**Read the second line in each box:** it shows which branch name points at that commit. The names `main` and `feature/health-check` are only labels on commits.
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
 flowchart LR
-    A["older commit"] --> B["Revert port<br/>main"]
-    B --> C["Write health check<br/>feature branch"]
-    classDef proc fill:#00B8D9,stroke:#0087A8,stroke-width:2px,color:#fff
-    classDef ok fill:#2ECC71,stroke:#1E8449,stroke-width:2px,color:#fff
-    classDef start fill:#6C5CE7,stroke:#4834D4,stroke-width:2px,color:#fff
-    class A proc
-    class B start
-    class C ok
+    A["Change port to 80"] --> B["Revert port<br/>main is here"]
+    B --> C["Health check<br/>feature branch is here"]
+    classDef info fill:#D6EAF8,stroke:#2874A6,color:#000
+    classDef ok fill:#D5F5E3,stroke:#1E8449,color:#000
+    class A info
+    class B,C ok
 ```
 
 ---

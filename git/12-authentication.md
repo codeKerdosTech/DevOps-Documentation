@@ -23,23 +23,21 @@ Anyone can read a public repository. To **push**, or to read a private one, you 
 | Setup | Create a key once, add it to GitHub | A credential helper stores the token |
 | Network | Port 22, sometimes blocked by office networks | Port 443, usually allowed |
 
-**Follow the arrows:** pick one door. Both lead to the same repository.
+**Look at your remote address:** it decides how you prove who you are.
 
 ```mermaid
-flowchart TD
-    A["You run git push"] --> B{"Remote address<br/>type"}
-    B -- SSH --> C["Private key on your machine<br/>matches public key on GitHub"]
-    B -- HTTPS --> D["Token from a<br/>credential helper"]
-    C --> E["GitHub accepts"]
-    D --> E
-    classDef start fill:#6C5CE7,stroke:#4834D4,stroke-width:2px,color:#fff
-    classDef dec fill:#FFC312,stroke:#E1A100,stroke-width:2px,color:#222
-    classDef proc fill:#00B8D9,stroke:#0087A8,stroke-width:2px,color:#fff
-    classDef ok fill:#2ECC71,stroke:#1E8449,stroke-width:2px,color:#fff
-    class A start
-    class B dec
-    class C,D proc
-    class E ok
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
+flowchart LR
+    A{{"Your remote<br/>address?"}} -- "git@github.com" --> S["SSH<br/>use your key pair"]
+    A -- "https://" --> H["HTTPS<br/>token or sign-in"]
+    S --> G["GitHub checks<br/>who you are"]
+    H --> G
+    classDef ask fill:#FCF3CF,stroke:#B7950B,color:#000
+    classDef info fill:#D6EAF8,stroke:#2874A6,color:#000
+    classDef ok fill:#D5F5E3,stroke:#1E8449,color:#000
+    class A ask
+    class S,H info
+    class G ok
 ```
 
 ---

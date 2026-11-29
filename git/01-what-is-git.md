@@ -57,18 +57,17 @@ Git does this for a folder. Each save point is called a **commit**. A commit rec
 
 Because each commit points to the one before it, the commits form a chain. That chain is your **history**.
 
-**Follow the arrows:** time moves from left to right. In this picture each arrow means "was followed by".
+**Example:** changing the port breaks the app. Git still has the old value in Commit 1, so you can bring it back and save that as a new commit.
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
 flowchart LR
-    A["Commit 1<br/>Add app config"] --> B["Commit 2<br/>Add deploy script"]
-    B --> C["Commit 3<br/>Change port"]
-    classDef start fill:#6C5CE7,stroke:#4834D4,stroke-width:2px,color:#fff
-    classDef proc fill:#00B8D9,stroke:#0087A8,stroke-width:2px,color:#fff
-    classDef ok fill:#2ECC71,stroke:#1E8449,stroke-width:2px,color:#fff
-    class A start
-    class B proc
-    class C ok
+    A["Commit 1<br/>port=8080<br/>app works"] -- "change port" --> B["Commit 2<br/>port=9090<br/>app fails"]
+    B -- "restore 8080" --> C["Commit 3<br/>port=8080<br/>app works"]
+    classDef ok fill:#D5F5E3,stroke:#1E8449,color:#000
+    classDef bad fill:#FADBD8,stroke:#B03A2E,color:#000
+    class A,C ok
+    class B bad
 ```
 
 ---
@@ -98,19 +97,17 @@ These two names are often mixed up.
 
 A short way to remember it: **Git is the tool. GitHub is a place to share what the tool made.**
 
-**Follow the arrows:** each person works with Git on their own machine. GitHub is the meeting point.
+**How your work reaches a teammate:** you **push** your commits to GitHub, and your teammate **pulls** them from GitHub. Sharing works the same way in the other direction.
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
 flowchart LR
-    A["Your laptop<br/>Git and full history"] <--> H["GitHub<br/>shared copy"]
-    H <--> B["Teammate laptop<br/>Git and full history"]
-    H --> C["CI pipeline<br/>builds and tests"]
-    classDef start fill:#6C5CE7,stroke:#4834D4,stroke-width:2px,color:#fff
-    classDef proc fill:#00B8D9,stroke:#0087A8,stroke-width:2px,color:#fff
-    classDef out fill:#FD79A8,stroke:#E84393,stroke-width:2px,color:#fff
-    class A,B start
-    class H proc
-    class C out
+    A["Your computer<br/>you commit"] -- "1. push" --> H["GitHub<br/>shared copy"]
+    H -- "2. pull" --> B["Teammate computer<br/>gets your commit"]
+    classDef pc fill:#D6EAF8,stroke:#2874A6,color:#000
+    classDef hub fill:#FDEBD0,stroke:#B9770E,color:#000
+    class A,B pc
+    class H hub
 ```
 
 ---

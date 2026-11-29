@@ -16,18 +16,19 @@
 
 A **tag** is a name for one commit. A **branch moves** when you commit. A **tag does not**.
 
-**Follow the arrows:** new commits are added after the tagged one, and the tag stays where it was.
+**Compare the labels:** after a new commit, `main` has moved forward, but the tag `v1.0.0` has stayed where it was.
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
 flowchart LR
-    A["Add retry"] --> B["Timeout 90<br/>tag v1.0.0"]
-    B --> C["Add metrics<br/>main moves on"]
-    classDef proc fill:#00B8D9,stroke:#0087A8,stroke-width:2px,color:#fff
-    classDef ok fill:#2ECC71,stroke:#1E8449,stroke-width:2px,color:#fff
-    classDef start fill:#6C5CE7,stroke:#4834D4,stroke-width:2px,color:#fff
-    class A proc
+    A["Add retry<br/>tag v0.9.0"] -- "later commits" --> B["Timeout 90<br/>tag v1.0.0 stays"]
+    B -- "new commit" --> C["Add metrics<br/>main moved here"]
+    classDef info fill:#D6EAF8,stroke:#2874A6,color:#000
+    classDef ok fill:#D5F5E3,stroke:#1E8449,color:#000
+    classDef ask fill:#FCF3CF,stroke:#B7950B,color:#000
+    class A info
     class B ok
-    class C start
+    class C ask
 ```
 
 | Type | Stores | Use for |

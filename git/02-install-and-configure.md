@@ -110,19 +110,19 @@ Dev Student
 
 **The closest level wins:** local beats global, and global beats system.
 
-**Follow the arrows:** Git reads from left to right. A later value replaces an earlier one.
+**How Git picks a value:** it uses the closest level that has the setting. For `user.email`, it checks this repository first.
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
 flowchart LR
-    A["System<br/>whole machine"] --> B["Global<br/>your user"]
-    B --> C["Local<br/>one repository"]
-    C --> D["Value Git uses"]
-    classDef start fill:#6C5CE7,stroke:#4834D4,stroke-width:2px,color:#fff
-    classDef proc fill:#00B8D9,stroke:#0087A8,stroke-width:2px,color:#fff
-    classDef ok fill:#2ECC71,stroke:#1E8449,stroke-width:2px,color:#fff
-    class A start
-    class B,C proc
-    class D ok
+    A{{"Set in this<br/>repository?"}} -- "yes" --> L["Use local<br/>value"]
+    A -- "no" --> B{{"Set for<br/>your user?"}}
+    B -- "yes" --> G["Use global<br/>value"]
+    B -- "no" --> S["Use system<br/>value, if any"]
+    classDef ask fill:#FCF3CF,stroke:#B7950B,color:#000
+    classDef info fill:#D6EAF8,stroke:#2874A6,color:#000
+    class A,B ask
+    class L,G,S info
 ```
 
 The global file is plain text. Let's look inside it.

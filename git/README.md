@@ -20,19 +20,16 @@ DevOps examples appear where they fit naturally.
 
 ## The path
 
-**Follow the arrows.** Four stages, in order.
+**The path:** four stages, in order. Each box says what you can do after that stage.
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
 flowchart LR
-    A["Foundations<br/>pages 01-04"] --> B["Daily work<br/>pages 05-07"]
-    B --> C["Branches and teams<br/>pages 08-13"]
-    C --> D["Intermediate<br/>pages 14-17"]
-    classDef start fill:#6C5CE7,stroke:#4834D4,stroke-width:2px,color:#fff
-    classDef proc fill:#00B8D9,stroke:#0087A8,stroke-width:2px,color:#fff
-    classDef ok fill:#2ECC71,stroke:#1E8449,stroke-width:2px,color:#fff
-    class A start
-    class B,C proc
-    class D ok
+    A["Pages 01-04<br/>save your work"] --> B["Pages 05-07<br/>read and undo"]
+    B --> C["Pages 08-13<br/>work as a team"]
+    C --> D["Pages 14-17<br/>release and recover"]
+    classDef info fill:#D6EAF8,stroke:#2874A6,color:#000
+    class A,B,C,D info
 ```
 
 ### Stage 1: Foundations

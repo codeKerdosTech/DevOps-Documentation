@@ -26,21 +26,30 @@ Your feature branch started yesterday. `main` has moved since. You can merge `ma
 
 Rebase takes your commits, sets them aside, moves your branch to the new starting point, and **applies them again one by one**.
 
-**Follow the arrows:** before the rebase, the feature starts at the old base. After it, the feature starts at the newest `main` commit.
+**Before the rebase:** `main` and your branch both grew from the old base.
 
 ```mermaid
-flowchart TD
-    subgraph Before
-        direction LR
-        A1["Old base"] --> M1["New commit on main"]
-        A1 --> F1["Your commit"]
-    end
-    subgraph After
-        direction LR
-        A2["Old base"] --> M2["New commit on main"]
-        M2 --> F2["Your commit<br/>new ID"]
-    end
-    Before --> After
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
+flowchart LR
+    A["Old base"] --> M["New commit<br/>on main"]
+    A --> F["Your commit<br/>on your branch"]
+    classDef info fill:#D6EAF8,stroke:#2874A6,color:#000
+    classDef ask fill:#FCF3CF,stroke:#B7950B,color:#000
+    class A,M info
+    class F ask
+```
+
+**After the rebase:** your change sits on top of the newest `main` commit, as a commit with a **new ID**.
+
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
+flowchart LR
+    A["Old base"] --> M["New commit<br/>on main"]
+    M --> F["Your change<br/>new commit ID"]
+    classDef info fill:#D6EAF8,stroke:#2874A6,color:#000
+    classDef ok fill:#D5F5E3,stroke:#1E8449,color:#000
+    class A,M info
+    class F ok
 ```
 
 The replayed commits are **new commits with new IDs**, even though the changes are the same. That fact explains every rule on this page.

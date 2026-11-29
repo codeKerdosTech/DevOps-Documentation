@@ -20,17 +20,16 @@ Think of sending a parcel:
 2. **Pack** the changes you want into a box: `git add`.
 3. **Seal and label** the box: `git commit -m "message"`.
 
-**Follow the arrows:** a change must be added before it can be committed.
+**Example:** follow one file, `app.conf`. It must be added before it can be committed.
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
 flowchart LR
-    A["Edit a file"] -- "git add" --> B["Staged<br/>ready to save"]
-    B -- "git commit" --> C["Saved<br/>in history"]
-    classDef start fill:#6C5CE7,stroke:#4834D4,stroke-width:2px,color:#fff
-    classDef proc fill:#00B8D9,stroke:#0087A8,stroke-width:2px,color:#fff
-    classDef ok fill:#2ECC71,stroke:#1E8449,stroke-width:2px,color:#fff
-    class A start
-    class B proc
+    A["Your folder<br/>app.conf edited"] -- "git add" --> B["Staging area<br/>app.conf chosen"]
+    B -- "git commit" --> C["History<br/>app.conf saved"]
+    classDef info fill:#D6EAF8,stroke:#2874A6,color:#000
+    classDef ok fill:#D5F5E3,stroke:#1E8449,color:#000
+    class A,B info
     class C ok
 ```
 

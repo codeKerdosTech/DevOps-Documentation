@@ -14,23 +14,23 @@
 
 ## 2. The big idea: where is the mistake?
 
-**Follow the arrows:** first find **where** the mistake is. That decides the command.
+**Find your mistake** on the arrows, then read the command at the end.
 
 ```mermaid
-flowchart TD
-    A["Where is the mistake"] --> B["Not staged<br/>git restore"]
-    A --> C["Staged<br/>git restore --staged"]
-    A --> D{"Commit<br/>already pushed?"}
-    D -- No --> E["Rewrite it<br/>amend or reset"]
-    D -- Yes --> F["Add a new commit<br/>git revert"]
-    classDef start fill:#6C5CE7,stroke:#4834D4,stroke-width:2px,color:#fff
-    classDef proc fill:#00B8D9,stroke:#0087A8,stroke-width:2px,color:#fff
-    classDef dec fill:#FFC312,stroke:#E1A100,stroke-width:2px,color:#222
-    classDef ok fill:#2ECC71,stroke:#1E8449,stroke-width:2px,color:#fff
-    class A start
-    class B,C,E proc
-    class D dec
-    class F ok
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
+flowchart LR
+    M{{"Where is the<br/>mistake?"}} -- "edited, not staged" --> A["git restore file<br/>edit is lost"]
+    M -- "staged" --> B["git restore --staged file<br/>edit is kept"]
+    M -- "committed, not pushed" --> C["git commit --amend<br/>or git reset"]
+    M -- "already pushed" --> D["git revert<br/>adds a new commit"]
+    classDef ask fill:#FCF3CF,stroke:#B7950B,color:#000
+    classDef bad fill:#FADBD8,stroke:#B03A2E,color:#000
+    classDef ok fill:#D5F5E3,stroke:#1E8449,color:#000
+    classDef info fill:#D6EAF8,stroke:#2874A6,color:#000
+    class M ask
+    class A bad
+    class B,D ok
+    class C info
 ```
 
 > **The golden rule:** do not rewrite commits that other people already have. "Pushed" means sent to a shared repository (page [11](11-remote-repositories.md)).
@@ -180,17 +180,19 @@ The ID changed from `b061fdf` to `3d52b8e`. **Amend does not edit a commit. It r
 | `--mixed`, the default | Yes | Cleared | Untouched |
 | `--hard` | Yes | Cleared | **Overwritten** |
 
-**Follow the arrows:** each mode goes one step further than the one before.
+**Compare the three:** each one moves the branch back. They differ in what happens to the changes.
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
 flowchart LR
-    A["soft<br/>moves the branch"] --> B["mixed<br/>also clears staging"]
-    B --> C["hard<br/>also overwrites files"]
-    classDef ok fill:#2ECC71,stroke:#1E8449,stroke-width:2px,color:#fff
-    classDef dec fill:#FFC312,stroke:#E1A100,stroke-width:2px,color:#222
-    classDef bad fill:#E74C3C,stroke:#A93226,stroke-width:2px,color:#fff
-    class A ok
-    class B dec
+    R["git reset<br/>one commit back"] -- "--soft" --> A["Changes stay<br/>staged"]
+    R -- "--mixed, the default" --> B["Changes stay in files,<br/>not staged"]
+    R -- "--hard" --> C["Changes to tracked<br/>files are discarded"]
+    classDef info fill:#D6EAF8,stroke:#2874A6,color:#000
+    classDef ok fill:#D5F5E3,stroke:#1E8449,color:#000
+    classDef bad fill:#FADBD8,stroke:#B03A2E,color:#000
+    class R info
+    class A,B ok
     class C bad
 ```
 

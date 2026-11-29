@@ -20,19 +20,18 @@ You fixed the port, and you also started an unfinished experiment. You want to s
 | **Staging area** (also called the **index**) | A tray of papers ready to file | What the next commit will contain |
 | **Repository** | The archive | Committed history inside `.git` |
 
-**Follow the arrows:** top arrows move work forward. The labels are the commands that move it.
+**Follow the arrows:** the commands `add` and `commit` move work forward. The `restore` commands take it back.
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
 flowchart LR
-    W["Working tree<br/>your files"] -- "git add" --> S["Staging area<br/>next commit"]
-    S -- "git commit" --> R["Repository<br/>history"]
-    S -- "git restore" --> W
-    R -- "git restore --staged" --> S
-    classDef start fill:#6C5CE7,stroke:#4834D4,stroke-width:2px,color:#fff
-    classDef proc fill:#00B8D9,stroke:#0087A8,stroke-width:2px,color:#fff
-    classDef ok fill:#2ECC71,stroke:#1E8449,stroke-width:2px,color:#fff
-    class W start
-    class S proc
+    W["Working tree<br/>files you edit"] -- "git add" --> S["Staging area<br/>next commit"]
+    S -- "git commit" --> R["Repository<br/>saved history"]
+    S -- "git restore<br/>discards edits" --> W
+    R -- "git restore --staged<br/>unstages" --> S
+    classDef info fill:#D6EAF8,stroke:#2874A6,color:#000
+    classDef ok fill:#D5F5E3,stroke:#1E8449,color:#000
+    class W,S info
     class R ok
 ```
 

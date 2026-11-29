@@ -17,17 +17,16 @@ You are halfway through a change when an urgent fix arrives. The work is not rea
 
 ## 2. Stash: the shelf
 
-**Follow the arrows:** `push` puts changes on the shelf, `pop` takes the newest one back.
+**Follow the arrows:** `push` puts your unfinished edits aside. `pop` brings the newest ones back.
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
 flowchart LR
-    A["Uncommitted work"] -- "git stash push" --> B["Stash shelf<br/>newest is number 0"]
-    B -- "git stash pop" --> C["Work restored"]
-    classDef start fill:#6C5CE7,stroke:#4834D4,stroke-width:2px,color:#fff
-    classDef proc fill:#00B8D9,stroke:#0087A8,stroke-width:2px,color:#fff
-    classDef ok fill:#2ECC71,stroke:#1E8449,stroke-width:2px,color:#fff
-    class A start
-    class B proc
+    A["Your folder<br/>unfinished edits"] -- "git stash push" --> B["Stash<br/>edits set aside"]
+    B -- "git stash pop" --> C["Your folder<br/>edits are back"]
+    classDef info fill:#D6EAF8,stroke:#2874A6,color:#000
+    classDef ok fill:#D5F5E3,stroke:#1E8449,color:#000
+    class A,B info
     class C ok
 ```
 
@@ -264,18 +263,17 @@ git branch -qD from-stash
 
 ## 4. Cherry-pick: copy one commit
 
-**Follow the arrows:** only the chosen fix is copied to the release branch. The new feature stays behind.
+**Compare the two rows:** only the fix is picked and copied to the release branch. The new feature is left on `main`.
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
 flowchart LR
-    A["main<br/>fix commit"] -- cherry-pick --> C["release branch<br/>copy of the fix"]
-    B["main<br/>new feature"] --> X["Stays on main"]
-    classDef start fill:#6C5CE7,stroke:#4834D4,stroke-width:2px,color:#fff
-    classDef ok fill:#2ECC71,stroke:#1E8449,stroke-width:2px,color:#fff
-    classDef proc fill:#00B8D9,stroke:#0087A8,stroke-width:2px,color:#fff
-    class A start
+    F["Fix commit<br/>on main"] -- "cherry-pick" --> C["Copy of the fix<br/>on release branch"]
+    N["Feature commit<br/>on main"] -- "not picked" --> M["Stays on<br/>main only"]
+    classDef info fill:#D6EAF8,stroke:#2874A6,color:#000
+    classDef ok fill:#D5F5E3,stroke:#1E8449,color:#000
+    class F,N,M info
     class C ok
-    class B,X proc
 ```
 
 Create a release branch that does **not** include the latest commit:

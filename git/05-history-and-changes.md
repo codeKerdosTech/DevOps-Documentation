@@ -38,18 +38,18 @@ git commit -am "Enable debug logging" --author="Asha Ops <asha@example.com>"
 
 ## 2. The big idea: three questions, three tools
 
-**Follow the arrows:** start at the top question and move toward more detail.
+**Start with your question:** each question on the left has its own command on the right.
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
 flowchart LR
-    A["What happened<br/>git log"] --> B["What changed<br/>git show and git diff"]
-    B --> C["Who wrote this line<br/>git blame"]
-    classDef start fill:#6C5CE7,stroke:#4834D4,stroke-width:2px,color:#fff
-    classDef proc fill:#00B8D9,stroke:#0087A8,stroke-width:2px,color:#fff
-    classDef ok fill:#2ECC71,stroke:#1E8449,stroke-width:2px,color:#fff
-    class A start
-    class B proc
-    class C ok
+    Q1["Who saved what,<br/>and when?"] --> C1["git log"]
+    Q2["What changed<br/>in one commit?"] --> C2["git show ID"]
+    Q3["Who last changed<br/>each line?"] --> C3["git blame file"]
+    classDef ask fill:#FCF3CF,stroke:#B7950B,color:#000
+    classDef info fill:#D6EAF8,stroke:#2874A6,color:#000
+    class Q1,Q2,Q3 ask
+    class C1,C2,C3 info
 ```
 
 ---
