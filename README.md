@@ -1,6 +1,6 @@
 # DevOps Documentation
 
-Course notes and command references for teaching DevOps. Each tool has its own directory, and each command has its own Markdown file.
+Course notes and command references for teaching DevOps. Each tool has its own directory. Command references have one Markdown file per command, and learning series (shell scripting and Git) have numbered pages.
 
 ## Contents
 
@@ -8,7 +8,7 @@ Course notes and command references for teaching DevOps. Each tool has its own d
 |------|-----------|
 | Linux | [linux/](linux/), start with the [learning path](linux/README.md) |
 | Shell scripting | [shell-script/](shell-script/), start with the [series index](shell-script/README.md) |
-| Git | [git/](git/) |
+| Git | [git/](git/), start with the [series index](git/README.md) or use the [cheat sheet](git/cheatsheet.md) |
 | Docker | [docker/](docker/) |
 | Ansible | [ansible/](ansible/) |
 | Kubernetes | [kubernetes/](kubernetes/) |
