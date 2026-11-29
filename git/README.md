@@ -130,30 +130,3 @@ Use an **empty practice folder**, such as `~/practice`. Never practise in a repo
 | `devops`, `/home/devops/practice`, `Dev Student`, `Asha Ops` | Example names and paths. Yours will differ |
 
 **Commit IDs, dates and SSH keys will differ on your machine.** Where a command on a page contains a commit ID, use **your** ID.
-
----
-
-## How the examples were tested
-
-- The local Git outputs come from real runs with **Git 2.34.1 on Ubuntu 22.04 under WSL2**, in a temporary sandbox with no network. Fixed commit times and example identities were used.
-- **Local bare repositories** stood in for GitHub.
-- Sandbox paths and file owner names were replaced with the example names above. Progress lines were left out. On page 17, one long output is shortened and says so.
-- Some **Git Bash** behaviour (Git 2.56 for Windows) was checked as well: the missing executable bit and the `not a git repository` message.
-- **Not run:** anything on the GitHub website, connections to GitHub, the `gh` commands, install commands, `ssh-agent`, GitHub Actions and Docker examples, and a few short reference commands shown inside tables or tips. Pages 12 and 13 say so near the top.
-- **Pages 18 to 24** were built by a script that ran their practice steps in page order in a fresh sandbox and inserted the output. Blocks that are only for reference were not run. These pages were not run in Git Bash.
-- **Also not run on pages 18 to 24:** `git filter-repo`, Git LFS and partial clone.
-
-Newer Git versions can word some messages differently.
-
-### Git Bash and WSL2
-
-Pages 01 to 17 are written to work in both, though only some behaviour was checked in Git Bash. The main differences:
-
-| Topic | Git Bash on Windows | WSL2 |
-|-------|---------------------|------|
-| Executable bit | Not recorded by `chmod +x`, use `git update-index --chmod=+x` | Recorded |
-| Line endings | You may see `LF will be replaced by CRLF` warnings when `core.autocrlf` is `true` | No conversion by default |
-| Settings | Separate from WSL2 | Separate from Git Bash |
-| Paths | Look like `/c/Users/name/practice` | Look like `/home/name/practice` |
-
-For output closest to these pages, use **WSL2**.
