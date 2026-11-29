@@ -406,4 +406,4 @@ Run `git bisect reset`, then `cd ../deploy-app`.
 - Recover by creating a **new branch** at the old ID.
 - **`git bisect`** finds the commit that introduced a bug, and `bisect run` automates it.
 
-**You have finished pages 01 to 17.** Keep the [cheat sheet](cheatsheet.md) close, and return to the [series index](README.md). Later pages in this series will cover branching strategies, hooks, Git in CI/CD and more.
+**Next page:** [18 Branching strategies](18-branching-strategies.md)

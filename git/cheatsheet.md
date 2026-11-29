@@ -107,6 +107,44 @@ Back to the [series index](README.md).
 | Version name for a build | `git describe --tags --always` |
 | Sort versions | `git tag --sort=v:refname` |
 
+## Hooks ([page 19](19-hooks.md))
+
+| Task | Command |
+|------|---------|
+| Make a hook runnable | `chmod +x .git/hooks/<hook-name>` |
+| Use hooks kept in the repository, read them first | `git config core.hooksPath .githooks` |
+| ⚠️ Skip commit checks | `git commit --no-verify` |
+
+## Pipelines ([page 20](20-git-in-ci-cd.md))
+
+| Task | Command |
+|------|---------|
+| Full commit ID | `git rev-parse HEAD` |
+| Files a branch changed | `git diff --name-only origin/main...HEAD` |
+| Is the working tree clean, empty output means yes | `git status --porcelain` |
+| Is a commit part of main | `git merge-base --is-ancestor <commit> origin/main` |
+| Does a tag exist on the server | `git ls-remote --exit-code --tags origin refs/tags/<tag>` |
+| Is this a shallow clone | `git rev-parse --is-shallow-repository` |
+| Get the missing history of a shallow clone | `git fetch --unshallow --tags` |
+| Commits on each side of two branches | `git rev-list --left-right --count main...<branch>` |
+
+## Large repositories ([page 22](22-large-repositories.md))
+
+| Task | Command |
+|------|---------|
+| Repository size | `git count-objects -vH` |
+| Second folder with a new branch | `git worktree add -b <branch> <folder> main` |
+| Remove that folder | `git worktree remove <folder>` |
+| Show only some folders | `git sparse-checkout init --cone`, then `git sparse-checkout set <folder>` |
+| Set up submodules after a clone | `git submodule update --init --recursive` |
+
+## Look inside ([page 24](24-how-git-works-inside.md))
+
+| Task | Command |
+|------|---------|
+| Type of an object | `git cat-file -t <id>` |
+| Content of an object | `git cat-file -p <id>` |
+
 ## Find and recover ([page 17](17-recovery-and-debugging.md))
 
 | Task | Command |
@@ -206,7 +244,7 @@ git switch -c <new-branch>
 ### I committed a password or key
 1. **Rotate it now.** Assume it has leaked, especially if it was pushed.
 2. Remove it from the files and add them to `.gitignore` ([page 06](06-ignoring-and-managing-files.md)).
-3. Cleaning it out of history is a separate, coordinated job. A new commit that deletes the file does **not** remove it from history. See [GitHub's guide to removing sensitive data](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
+3. Find every copy and decide about history: follow [page 21](21-leaked-secrets.md). Cleaning it out of history is a separate, coordinated job. A new commit that deletes the file does **not** remove it from history. See [GitHub's guide to removing sensitive data](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
 
 ---
 

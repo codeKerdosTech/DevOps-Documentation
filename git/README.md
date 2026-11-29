@@ -1,6 +1,6 @@
 # Git: From First Commit to Confident Recovery
 
-A beginner-friendly series that takes you from "what is Git?" to working with a team on GitHub and recovering lost work. You only need to be comfortable with a terminal, `cd` and `ls`.
+A beginner-friendly series that takes you from "what is Git?" to working with a team on GitHub, recovering lost work and using Git in DevOps. You only need to be comfortable with a terminal, `cd` and `ls`.
 
 Read the pages **in number order**. Each one builds on the last. To look something up quickly, use the **[cheat sheet](cheatsheet.md)**.
 
@@ -20,7 +20,7 @@ DevOps examples appear where they fit naturally.
 
 ## The path
 
-**The path:** four stages, in order. Each box says what you can do after that stage.
+**The core path:** start here. Each box says what you can do after those pages.
 
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
@@ -30,6 +30,17 @@ flowchart LR
     C --> D["Pages 14-17<br/>release and recover"]
     classDef info fill:#D6EAF8,stroke:#2874A6,color:#000
     class A,B,C,D info
+```
+
+**The DevOps path:** continue here after page 17.
+
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
+flowchart LR
+    E["Pages 18-19<br/>team rules and checks"] --> F["Pages 20-22<br/>pipelines, secrets, size"]
+    F --> G["Pages 23-24<br/>practise and look inside"]
+    classDef info fill:#D6EAF8,stroke:#2874A6,color:#000
+    class E,F,G info
 ```
 
 ### Stage 1: Foundations
@@ -69,15 +80,28 @@ flowchart LR
 | 16 | [Tags and releases](16-tags-and-releases.md) | Annotated tags, semantic versioning, `describe` |
 | 17 | [Recovery and debugging](17-recovery-and-debugging.md) | `reflog`, `fsck`, `bisect` |
 
-### Planned for later
+### Stage 5: Git for DevOps
 
-Branching strategies, hooks, Git in CI/CD, leaked secrets, large repositories, a complete team project and how Git works inside.
+| # | Page | You learn |
+|---|------|-----------|
+| 18 | [Branching strategies](18-branching-strategies.md) | GitHub Flow, trunk-based development, GitFlow |
+| 19 | [Hooks](19-hooks.md) | Automatic checks on your computer and on a server |
+| 20 | [Git in CI/CD](20-git-in-ci-cd.md) | Versions, changed files, shallow clones, ten pipeline examples |
+| 21 | [Leaked secrets](21-leaked-secrets.md) | Rotate first, find every copy, clean history, prevent |
+| 22 | [Large repositories](22-large-repositories.md) | Large files, worktrees, sparse checkout, submodules, LFS |
+
+### Stage 6: Practice and deeper understanding
+
+| # | Page | You learn |
+|---|------|-----------|
+| 23 | [Team project](23-team-project.md) | Feature, conflict, review, release and hotfix, with a script that checks your result |
+| 24 | [How Git works inside](24-how-git-works-inside.md) | Optional: blobs, trees, commits and references |
 
 ---
 
 ## The running project: `deploy-app`
 
-A small config file and deploy script, started on page 03. The same repository grows through the series: it gets history, branches, a conflict, a practice server, releases and recovery drills. Page 17 also uses a separate practice repository for `bisect`.
+A small config file and deploy script, started on page 03. The same repository grows through the series: it gets history, branches, a conflict, a practice server, releases and recovery drills. Page 17 also uses a separate practice repository for `bisect`. **Pages 18 to 24 each create their own small practice projects**, so use a new empty folder for each page.
 
 > **Follow the pages in order and run every step**, including the clean-up lines. If you skip some, your file contents and history will differ from the pages.
 
@@ -116,12 +140,14 @@ Use an **empty practice folder**, such as `~/practice`. Never practise in a repo
 - Sandbox paths and file owner names were replaced with the example names above. Progress lines were left out. On page 17, one long output is shortened and says so.
 - Some **Git Bash** behaviour (Git 2.56 for Windows) was checked as well: the missing executable bit and the `not a git repository` message.
 - **Not run:** anything on the GitHub website, connections to GitHub, the `gh` commands, install commands, `ssh-agent`, GitHub Actions and Docker examples, and a few short reference commands shown inside tables or tips. Pages 12 and 13 say so near the top.
+- **Pages 18 to 24** were built by a script that ran their practice steps in page order in a fresh sandbox and inserted the output. Blocks that are only for reference were not run. These pages were not run in Git Bash.
+- **Also not run on pages 18 to 24:** `git filter-repo`, Git LFS and partial clone.
 
 Newer Git versions can word some messages differently.
 
 ### Git Bash and WSL2
 
-The series works in both. The main differences:
+Pages 01 to 17 are written to work in both, though only some behaviour was checked in Git Bash. The main differences:
 
 | Topic | Git Bash on Windows | WSL2 |
 |-------|---------------------|------|
