@@ -1,0 +1,44 @@
+name: ansible-lab
+
+x-node: &node
+  build:
+    context: .
+    target: node
+  image: ansible-lab-node
+  volumes:
+    - keys:/keys:ro
+
+services:
+  control:
+    build:
+      context: .
+      target: control
+    image: ansible-lab-control
+    hostname: control
+    init: true   # lets "docker compose stop" finish quickly
+    environment:
+      ANSIBLE_CONFIG: /work/ansible.cfg
+    volumes:
+      - ./project:/work
+      - keys:/keys
+
+  web1:
+    <<: *node
+    hostname: web1
+    ports:
+      - "127.0.0.1:8081:80"
+
+  web2:
+    <<: *node
+    hostname: web2
+    ports:
+      - "127.0.0.1:8082:80"
+
+  db1:
+    <<: *node
+    hostname: db1
+    cap_add:
+      - SYS_PTRACE   # lets "service" see programs run by other users
+
+volumes:
+  keys:
